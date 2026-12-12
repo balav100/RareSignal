@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check rare tools tests
+      - run: python -m pytest -q
+      - run: npm --prefix web ci
+      - run: npm --prefix web run build
+      - run: docker build --tag raresignal:ci .
+      - name: Container smoke test
+        run: |
+          docker run -d --name raresignal -p 127.0.0.1:7860:7860 raresignal:ci
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:7860/api/health; then break; fi
+            sleep 1
+          done
+          python tools/smoke.py http://127.0.0.1:7860
+      - name: Container logs
+        if: failure()
+        run: docker logs raresignal

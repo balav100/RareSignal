@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{font-family:Barlow,system-ui,sans-serif;color:#2c2024;background:#f5f1ef;--line:#d9ccd0;--red:#9f1734;--muted:#694e57;--paper:#fffcfb;--dark:#2c2024;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+a{color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:wait;opacity:.65}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.skip:not(:focus){position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+.skip:focus{position:fixed;top:5px;left:5px;z-index:5;background:white;padding:10px}
+.layout{width:min(1240px,calc(100% - 76px));margin-inline:auto}
+nav{color:#fff;background:var(--dark);border-bottom:4px solid #e2546c}
+.navigation{height:65px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:21px;font-weight:800;letter-spacing:-.5px}
+.nav-links{display:flex;align-items:stretch;gap:22px;align-self:stretch}
+.nav-links a,.api{display:flex;align-items:center;gap:5px;text-decoration:none;color:#e6d5db;font-weight:600;font-size:14px}
+.nav-links a[aria-current]{color:#fff;box-shadow:inset 0 -2px #ff8194}
+.header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:31px 0 24px}
+.eyebrow{display:flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--red)}
+h1{font:800 clamp(47px,7vw,86px)/.93 Barlow,sans-serif;letter-spacing:-.048em;margin:10px 0}
+h1 span{color:var(--red)}
+.header p,.section-head p{color:var(--muted);font-size:15px}
+.prevalence{display:grid;gap:2px;padding:11px 14px;border-left:4px solid #dd526b;background:#f5e1e5}
+.prevalence strong{font:600 37px var(--mono);letter-spacing:-.06em;color:#8c1d34}
+.prevalence span{font-weight:700}
+.prevalence small{color:var(--muted);font:400 11px var(--mono)}
+.workspace-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:15px;align-items:start}
+.report,.scoring{background:var(--paper);border:1px solid var(--line);min-width:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.section-head h2{font-weight:800;font-size:24px;letter-spacing:-.02em}
+.section-head p{font-size:13px;margin-top:2px}
+.axis-top,.axis-bottom{font:500 11px var(--mono);color:var(--muted)}
+.axis-top{padding:9px 12px 0}
+.axis-bottom{text-align:center}
+canvas{display:block;width:100%;height:225px}
+.chart-key{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;color:var(--muted);font-size:11px;padding:8px 10px 12px}
+.chart-key span{display:flex;align-items:center;gap:4px}
+.chart-key i{width:11px;height:3px}
+.table-scroll{overflow:auto;max-height:435px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th,td{padding:8px 12px;border-top:1px solid #e8dcdf}
+thead th{position:sticky;top:0;background:#f2e9eb;color:var(--muted);font-size:12px;white-space:nowrap}
+tbody td{font-family:var(--mono);font-size:12px}
+.leaderboard th button{border:0;background:none;color:inherit;padding:1px 0;text-align:left}
+.leaderboard .active-model{background:#f9e8eb;color:var(--red)}
+.active-model button{text-decoration:underline;text-underline-offset:3px}
+.threshold-body{padding:16px}
+.threshold-body label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+.threshold-body output{font:600 17px var(--mono);color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--red);margin:9px 0 12px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.primary,.outline{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--red);border-radius:4px;padding:8px 10px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.primary{background:var(--red);color:white}
+.primary:hover{background:#7e1027}
+.outline{background:#fff;color:var(--red)}
+.outline:hover{background:#f8e7eb}
+.operating{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:13px 0}
+.operating div{padding:7px 10px;background:#f6eeef;border-left:2px solid #d8aeb8}
+.operating dt{color:var(--muted);font-size:13px}
+.operating dd{font:600 24px var(--mono);letter-spacing:-.04em}
+.confusion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 15px;padding-top:8px;border-top:1px solid var(--line)}
+.confusion div{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px}
+.confusion strong{font:600 13px var(--mono)}
+.highlight{color:var(--red)}
+.format-note{color:var(--muted);font-size:13px;line-height:1.4;margin:11px 0 2px}
+.format-note a{display:inline-flex;align-items:center;gap:4px;color:var(--red)}
+.scoring{margin:15px 0 0}
+.scoring>.format-note{padding:0 15px 10px}
+.results-head{border-top:1px solid var(--line)}
+.message{padding:9px 15px;color:var(--muted);background:#f7eff0}
+.error{color:var(--red)}
+footer{display:flex;justify-content:space-between;gap:10px;padding:18px 0 25px;color:var(--muted);font-size:13px}
+footer a{display:inline-flex;align-items:center;gap:5px}
+.overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:24px 0}
+.overview .header{display:block}
+.overview .header h1{font-size:clamp(43px,6vw,83px)}
+.overview .primary{margin-top:14px}
+.preview{border:1px solid var(--line);box-shadow:6px 6px #e4ccd2}
+.preview img{display:block;width:100%;height:auto}
+.state{padding:26px 0}
+@media(max-width:850px){.layout{width:calc(100% - 36px)}.workspace-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media(max-width:680px){.layout{width:calc(100% - 24px)}.navigation{height:55px}.api{display:none}.nav-links{gap:15px}.nav-links a{font-size:13px}.brand{font-size:18px}.brand img{height:30px;width:30px}.header{align-items:start;flex-direction:column;padding:20px 0}.header p{font-size:14px}.prevalence{width:100%}.prevalence strong{font-size:26px}.workspace-grid,.overview{grid-template-columns:1fr}.section-head{flex-wrap:wrap}.section-head h2{font-size:22px}.threshold-body{padding:12px}.scoring{margin-top:12px}}
